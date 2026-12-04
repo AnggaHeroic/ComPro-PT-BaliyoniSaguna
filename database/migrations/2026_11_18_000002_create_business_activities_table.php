@@ -23,7 +23,7 @@ return new class extends Migration
 
             // Alamat hanya perlu unik di dalam satu kategori.
             $table->unique(['service_category_id', 'slug']);
-            $table->index(['service_category_id', 'is_published', 'sort_order']);
+            $table->index(['service_category_id', 'is_published', 'sort_order'], 'activities_listing_index');
         });
     }
 
