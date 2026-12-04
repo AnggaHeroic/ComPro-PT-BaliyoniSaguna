@@ -39,7 +39,7 @@ class AuditTuningTest extends TestCase
 
     public function test_long_names_are_truncated_with_full_text_on_hover(): void
     {
-        $name = str_repeat('Panjang', 30);
+        $name = str_repeat('Panjang', 17); // 119 huruf: muat di kolom name (120), yang ditegakkan MySQL
         ServiceCategory::create(['name' => $name, 'slug' => 'panjang', 'icon' => 'tools', 'sort_order' => 1, 'is_published' => true]);
 
         $this->get(route('admin.categories.index'))->assertSee('truncate', false)->assertSee('title="'.$name.'"', false);

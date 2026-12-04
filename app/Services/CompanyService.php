@@ -56,6 +56,32 @@ class CompanyService
     }
 
     /**
+     * Identitas perusahaan sebagai data terstruktur schema.org untuk mesin pencari. Data yang kosong tidak disertakan.
+     *
+     * @return array<string, mixed>
+     */
+    public function organizationSchema(): array
+    {
+        $profile = $this->profile();
+
+        return array_filter([
+            '@context' => 'https://schema.org',
+            '@type' => 'Organization',
+            'name' => $profile['name'],
+            'url' => url('/'),
+            'logo' => url($this->brand()['logo_url']),
+            'description' => $profile['description'],
+            'email' => $profile['email'],
+            'telephone' => $profile['phone_href'],
+            'address' => $profile['address'] === '' ? null : array_filter([
+                '@type' => 'PostalAddress',
+                'streetAddress' => $profile['address'],
+                'addressCountry' => 'ID',
+            ]),
+        ]);
+    }
+
+    /**
      * Teks ajakan menghubungi untuk kedua variasinya (kartu dan banner), diatur lewat Isi Halaman > Umum.
      * Judul berwarna: kata bertanda * memakai warna aksen yang sesuai latar variasinya.
      *
