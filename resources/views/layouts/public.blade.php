@@ -1,6 +1,7 @@
-{{-- Layout halaman publik. Variabel: $title (opsional), $description (opsional), $transparentNav (default false). Data company/navigation/services disuplai view composer di AppServiceProvider. --}}
+{{-- Layout halaman publik. Variabel: $title (opsional), $description (opsional), $shareImage (opsional, gambar saat tautan dibagikan), $transparentNav (default false). Data company/navigation/services disuplai view composer di AppServiceProvider. --}}
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+{{-- Isi situs publik berbahasa Indonesia, terlepas dari locale aplikasi. --}}
+<html lang="id">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,6 +11,10 @@
     <meta property="og:description" content="{{ $description ?? $company['name'].', '.$company['city'].'. '.$company['tagline'] }}">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="{{ $company['name'] }}">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="{{ url(($shareImage ?? null) ?: asset('images/logo.png')) }}">
+    <link rel="canonical" href="{{ url()->current() }}">
     <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
     <meta name="theme-color" content="#000000">
     @fonts

@@ -1,4 +1,4 @@
-@extends('layouts.public', ['transparentNav' => true, 'title' => 'Tentang Kami', 'description' => $content('seo_description')])
+@extends('layouts.public', ['transparentNav' => true, 'title' => 'Tentang Kami', 'description' => $content('seo_description'), 'shareImage' => $content->image('hero_image')])
 
 @section('content')
     <x-web.page-header :data-cms-section="$content->sectionKey('hero')" :eyebrow="$content('hero_eyebrow')" :title="$content->rich('hero_title', 'text-brand-bright')" :image="$content->image('hero_image')">

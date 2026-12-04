@@ -1,4 +1,4 @@
-@extends('layouts.public', ['transparentNav' => true, 'title' => $activity['name'], 'description' => $activity['summary'] ?? 'Aktivitas usaha '.$service['name'].' PT Baliyoni Saguna: '.$activity['name'].'.'])
+@extends('layouts.public', ['transparentNav' => true, 'title' => $activity['name'], 'shareImage' => $activity['image'] ?? null, 'description' => $activity['summary'] ?? 'Aktivitas usaha '.$service['name'].' PT Baliyoni Saguna: '.$activity['name'].'.'])
 
 @section('content')
     @php($serviceSlug = $service['slug'])
@@ -20,8 +20,8 @@
                 <article>
                     {{-- Foto aktivitas (atau foto kategorinya bila belum diunggah), dari database. --}}
                     @if ($activity['image'])
-                        <div class="relative aspect-[16/9] overflow-hidden bg-black-deep" aria-hidden="true">
-                            <img src="{{ $activity['image'] }}" alt="" width="1200" height="675" loading="lazy" referrerpolicy="no-referrer" class="size-full object-cover">
+                        <div class="relative aspect-[16/9] overflow-hidden bg-black-deep">
+                            <img src="{{ $activity['image'] }}" alt="{{ $activity['name'] }}" width="1200" height="675" loading="lazy" referrerpolicy="no-referrer" class="size-full object-cover">
                             <div class="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-black-deep/60 to-transparent"></div>
                             <div class="absolute left-0 top-0 h-1 w-24 bg-brand"></div>
                             <div class="absolute right-6 top-6 size-8 border-r-2 border-t-2 border-white/80"></div>

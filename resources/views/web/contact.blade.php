@@ -1,4 +1,4 @@
-@extends('layouts.public', ['transparentNav' => true, 'title' => 'Kontak Kami', 'description' => $content('seo_description')])
+@extends('layouts.public', ['transparentNav' => true, 'title' => 'Kontak Kami', 'description' => $content('seo_description'), 'shareImage' => $content->image('hero_image')])
 
 @section('content')
     <x-web.contact-hero :content="$content" :data-cms-section="$content->sectionKey('hero')" formTo="#informasi-kontak" :mapTo="$company['address'] ? '#lokasi' : null" scrollTo="#informasi-kontak" />

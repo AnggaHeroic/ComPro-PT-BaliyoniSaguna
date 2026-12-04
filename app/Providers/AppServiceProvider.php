@@ -50,6 +50,11 @@ class AppServiceProvider extends ServiceProvider
             $view->with('cta', app(CompanyService::class)->cta());
         });
 
+        // Data terstruktur identitas perusahaan untuk mesin pencari (dipasang di Beranda).
+        View::composer('components.web.organization-schema', function ($view): void {
+            $view->with('schema', app(CompanyService::class)->organizationSchema());
+        });
+
         // Hanya panel admin yang memakai paginasi; tampilannya mengikuti tema admin.
         Paginator::defaultView('pagination.admin');
         Paginator::defaultSimpleView('pagination.admin');
