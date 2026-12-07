@@ -47,9 +47,12 @@ class SeoTest extends TestCase
         $this->assertNotFalse(simplexml_load_string($response->getContent()));
     }
 
-    public function test_robots_points_to_sitemap(): void
+    public function test_robots_blocks_admin_area_and_points_to_sitemap(): void
     {
-        $this->get('/robots.txt')->assertOk()->assertSee('Sitemap: '.route('sitemap'), false);
+        $this->get('/robots.txt')
+            ->assertOk()
+            ->assertSee("Disallow: /admin\nDisallow: /login\n", false)
+            ->assertSee('Sitemap: '.route('sitemap'), false);
     }
 
     public function test_home_page_has_valid_organization_schema(): void
