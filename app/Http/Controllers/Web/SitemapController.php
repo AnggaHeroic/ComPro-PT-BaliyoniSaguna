@@ -20,7 +20,7 @@ class SitemapController extends Controller
     // Dibuat lewat route (bukan file statis) agar alamat sitemap mengikuti domain server.
     public function robots(): Response
     {
-        return response("User-agent: *\nDisallow:\n\nSitemap: ".route('sitemap')."\n")
+        return response("User-agent: *\nDisallow: /admin\nDisallow: /login\n\nSitemap: ".route('sitemap')."\n")
             ->header('Content-Type', 'text/plain; charset=UTF-8');
     }
 }
