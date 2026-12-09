@@ -3,17 +3,17 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
-use App\Services\CompanyService;
+use App\Services\SitemapService;
 use Illuminate\Http\Response;
 
 class SitemapController extends Controller
 {
-    public function __construct(private CompanyService $companyService) {}
+    public function __construct(private SitemapService $sitemapService) {}
 
     public function index(): Response
     {
         return response()
-            ->view('seo.sitemap', ['services' => $this->companyService->services()])
+            ->view('seo.sitemap', ['urls' => $this->sitemapService->urls()])
             ->header('Content-Type', 'application/xml; charset=UTF-8');
     }
 
